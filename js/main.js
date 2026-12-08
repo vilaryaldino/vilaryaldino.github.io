@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ? window.PortfolioI18n.getTypewriterRoles()
       : [
           'Frontend & Fullstack Developer',
-          'Relational Database Enthusiast',
+          'IT Support & Technical Troubleshooting',
           'Junior Network Administrator (BNSP)'
         ]);
     let roleIndex = 0;

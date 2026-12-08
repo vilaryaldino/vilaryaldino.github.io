@@ -9,8 +9,8 @@
   'use strict';
 
   const EN_STRINGS = {
-    meta_title: 'Vilary Aldino Egrea, S.Kom. | Frontend & Fullstack Developer',
-    meta_desc: 'Official portfolio of Vilary Aldino Egrea, S.Kom., Informatics Graduate (GPA 3.90) & BNSP Certified Junior Network Administrator. Specialist in Laravel, CodeIgniter, Oracle 11g, and Fullstack Systems.',
+    meta_title: 'Vilary Aldino Egrea, S.Kom. | IT Support & Fullstack Web Developer',
+    meta_desc: 'Official portfolio of Vilary Aldino Egrea, S.Kom., Informatics Graduate (GPA 3.90) & BNSP Certified Junior Network Administrator. Specialist in IT Support & Troubleshooting, Laravel, CodeIgniter, Oracle 11g, and Networking.',
 
     // Navbar & Mobile Drawer
     'nav.home': 'Home',
@@ -28,10 +28,11 @@
     'nav.mobile_wa': 'WhatsApp Chat',
 
     // Hero Section
-    'hero.status': 'Available for Fullstack & Frontend Roles',
+    'hero.status': 'Available for IT Support, Fullstack & Network Roles',
     'hero.greeting': 'Hello, my name is',
-    'hero.summary_html': 'Software engineer focused on modern web engineering, high-performance interfaces, enterprise relational database design (Oracle 11g &amp; MySQL), and BNSP-certified network infrastructure reliability.',
+    'hero.summary_html': 'Informatics graduate specializing in modern web development, enterprise relational database design (Oracle 11g &amp; MySQL), BNSP-certified network infrastructure, and hands-on <strong>IT Support</strong> resolving all types of technical <em>troubles</em> end to end.',
     'hero.tag_clean': 'Clean Code & MVC',
+    'hero.tag_itsupport': 'IT Support & Troubleshooting',
     'hero.tag_db': 'Relational DB Architect',
     'hero.tag_net': 'Network Infra Certified',
     'hero.cta_projects': 'View Featured Work',
@@ -41,14 +42,16 @@
     'hero.badge_edu_sub': 'GPA 3.90 • Cumlaude Honors',
     'hero.badge_cert_title': 'Junior Network Admin',
     'hero.badge_cert_sub': 'BNSP Certified 2026 • Mikrotik & Infra',
-    'hero.showcase_role': 'Vilary Aldino, S.Kom. • Fullstack Developer',
+    'hero.showcase_role': 'Vilary Aldino, S.Kom. • Fullstack & IT Support',
 
     // About Section
     'about.badge': 'Professional Profile',
     'about.title': 'About Me',
-    'about.subtitle': 'Combining modern software engineering, enterprise relational database modeling, and reliable network infrastructure.',
-    'about.p1_html': 'I am a <strong>Bachelor of Informatics graduate from Universitas Muhammadiyah Sidoarjo</strong> with a cumulative <strong>GPA of 3.90</strong>. My primary focus is building web applications across both <strong>Frontend</strong> and <strong>Fullstack</strong> development.',
-    'about.p2_html': 'My track record covers designing and implementing enterprise-grade <strong>relational database</strong> applications (including Oracle Database 11g with structured invoice transaction sequences, as well as MySQL), alongside managing and configuring <strong>network infrastructure</strong> officially certified by <strong>BNSP</strong>.',
+    'about.subtitle': 'Combining modern web development, relational database management, network infrastructure, and comprehensive IT Support to resolve every technical challenge.',
+    'about.p1_html': 'I am a <strong>Bachelor of Informatics graduate from Universitas Muhammadiyah Sidoarjo</strong> with a cumulative <strong>GPA of 3.90</strong>. My capabilities span not only web engineering (<strong>Frontend</strong> &amp; <strong>Fullstack</strong>) and network administration, but also practical <strong>IT Support</strong>—proactively diagnosing and resolving all kinds of technology <em>troubles</em> required by businesses and institutions.',
+    'about.p2_html': 'My track record includes building enterprise <strong>relational database</strong> systems (Oracle Database 11g &amp; MySQL), configuring <strong>BNSP-certified network infrastructure</strong>, and delivering hands-on field support—from diagnosing and repairing staff PC hardware, deploying OS and work software, recovering network and peripheral faults, to keeping daily operations running smoothly without interruption.',
+    'about.h4_title': 'End-to-End IT Support & Technical Troubleshooting',
+    'about.h4_desc': 'Resolving all operational technology issues end to end: staff PC hardware diagnostics & repair, component replacement, OS & software setup, and office device maintenance.',
     'about.h1_title': 'Frontend & Fullstack Engineering',
     'about.h1_desc': 'Building responsive, intuitive, high-performance user interfaces integrated seamlessly with robust backend architectures.',
     'about.h2_title': 'Relational Database Architecture',
@@ -70,9 +73,10 @@
     'skills.c2_title': 'Database & PL/SQL Architecture',
     'skills.c2_sub': 'Relational Design',
     'skills.c2_desc': 'Normalized relational schema modeling (3NF), sequence handling for unique invoice codes, triggers, and ACID-safe transactions.',
-    'skills.c3_title': 'Infrastructure & Networking',
-    'skills.c3_sub': 'Networking & Hardware',
-    'skills.c3_desc': 'Mikrotik router configuration, routing & firewall rules, resilient LAN topology design, and integrated CCTV installation.',
+    'skills.c3_title': 'IT Support, Infrastructure & Networking',
+    'skills.c3_sub': 'Troubleshooting, Networking & Hardware',
+    'skills.c3_desc': 'PC hardware/software troubleshooting, workstation maintenance, Mikrotik router configuration, resilient LAN topology design, and integrated CCTV installation.',
+    'skills.c3_itsupport': 'IT Support & PC Maintenance',
     'skills.c3_bnsp': 'Junior Network Admin (BNSP 2026)',
     'skills.c3_cctv': 'CCTV Installation',
     'skills.c3_lan': 'LAN Topology & Switching',
@@ -242,7 +246,7 @@
     'contact.btn_send': 'Send Message Now',
 
     // Footer
-    'footer.desc': 'Official portfolio website of Vilary Aldino Egrea, S.Kom. Focused on modern web engineering, enterprise relational databases, and network reliability.',
+    'footer.desc': 'Official portfolio website of Vilary Aldino Egrea, S.Kom. Focused on IT Support & troubleshooting, modern web engineering, enterprise relational databases, and network reliability.',
     'footer.cred': 'B.Sc. Informatics Graduate, Umsida (GPA 3.90) • BNSP 2026',
     'footer.nav_title': 'Navigation',
     'footer.conn_title': 'Connections',
@@ -361,12 +365,12 @@
   const TYPEWRITER_ROLES = {
     id: [
       'Frontend & Fullstack Developer',
-      'Relational Database Enthusiast',
+      'IT Support & Technical Troubleshooting',
       'Junior Network Administrator (BNSP)'
     ],
     en: [
       'Frontend & Fullstack Developer',
-      'Relational Database Architect',
+      'IT Support & Technical Troubleshooting',
       'Junior Network Administrator (BNSP)'
     ]
   };
