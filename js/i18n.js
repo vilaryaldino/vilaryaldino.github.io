@@ -87,12 +87,12 @@
     // Portfolio Section
     'portfolio.badge': 'Work Showcase, Internship & Real Systems',
     'portfolio.title': 'Experience & Projects',
-    'portfolio.subtitle': 'Enterprise-grade software systems alongside field experience from Magang Hub Batch 2 (2026), focused on performance, hardware reliability, and operational efficiency.',
-    'portfolio.filter_all': 'All (6)',
+    'portfolio.subtitle': 'Industry internship experience (Front End Developer & IT Support) alongside enterprise software systems focused on performance, hardware reliability, and operational efficiency.',
+    'portfolio.filter_all': 'All (8)',
     'portfolio.filter_enterprise': 'Enterprise & Logistics',
     'portfolio.filter_finance': 'Finance & HR',
     'portfolio.filter_portal': 'Web & Institutional Portals',
-    'portfolio.filter_internship': 'Internship & IT Support',
+    'portfolio.filter_internship': 'Work & Internship (3)',
     'portfolio.prev': 'Previous',
     'portfolio.next': 'Next',
     'portfolio.zoom_system': 'Enlarge Preview',
@@ -109,6 +109,26 @@
     'p_magang.f1_html': '<strong>Hardware Diagnostics &amp; Replacement:</strong> Inspected internal PC components (Power Supply Unit / PSU, motherboard power rails, and CPU cooling assemblies) and replaced faulty hardware units.',
     'p_magang.f2_html': '<strong>Reassembly &amp; Cable Management:</strong> Organized SATA and ATX motherboard power cabling, cleaned internal dust buildup, and verified POST/OS boot stability.',
     'p_magang.f3_html': '<strong>Workstation Operational Recovery:</strong> Restored staff office workstations to optimal working condition, minimizing daily operational downtime across departments.',
+
+    // Card: Freelance Teknisi Replacement ONT Telkom HSA Sidoarjo
+    'p_telkom.bar': 'Freelance • 2026',
+    'p_telkom.index': 'FREELANCE #01',
+    'p_telkom.cat': 'Freelance (2026) • Telkom HSA Sidoarjo',
+    'p_telkom.title': 'ONT Replacement Technician — Telkom HSA Sidoarjo',
+    'p_telkom.desc_html': 'Worked as a <strong>freelance</strong> <strong>ONT Replacement Technician</strong> in <strong>2026</strong> under the <strong>Telkom HSA Sidoarjo</strong> service area, performing on-site Optical Network Terminal (IndiHome FTTH) replacements at customer premises until internet and WiFi services were fully restored.',
+    'p_telkom.f1_html': '<strong>ONT Unit Replacement &amp; Mounting:</strong> Removed faulty ONT devices, installed replacement units (e.g., ZTE Dual-Band IndiHome), and organized fiber optic patchcords and power cabling.',
+    'p_telkom.f2_html': '<strong>Indicator &amp; Network Verification:</strong> Validated all optical/device LEDs (Power, PON, Internet, LAN, 2.4G/5G WiFi) and tested connection stability on customer devices.',
+    'p_telkom.f3_html': '<strong>Field Documentation &amp; Customer Handover:</strong> Completed live service checks with customers, handed over the new unit, and logged geo-tagged field documentation per Telkom service standards.',
+
+    // Card: PT Evolusi Teknologi Indonesia (Evotek)
+    'p_evotek.chip': '2024 Intern',
+    'p_evotek.index': 'INTERNSHIP #02',
+    'p_evotek.cat': 'Internship (2024) • Front End Developer',
+    'p_evotek.title': 'Front End Developer — PT Evolusi Teknologi Indonesia',
+    'p_evotek.desc_html': 'Completed a <strong>2024</strong> internship as a <strong>Front End Developer</strong> at <strong>PT Evolusi Teknologi Indonesia (Evotek)</strong>, a Healthcare IT developer specializing in <strong>Hospital Management Information Systems (SIMRS)</strong> and the digitalization of hospital clinical and administrative workflows.',
+    'p_evotek.f1_html': '<strong>Responsive SIMRS Interface Design:</strong> Built clean, responsive web interfaces for hospital modules using HTML5, CSS3, Bootstrap, and JavaScript tailored for medical staff and administrators.',
+    'p_evotek.f2_html': '<strong>Patient Care &amp; Clinical Modules:</strong> Implemented UI screens for patient registration, outpatient clinic queues, Electronic Medical Records (EMR), pharmacy, and hospital billing dashboards.',
+    'p_evotek.f3_html': '<strong>Clinical API Integration &amp; Cross-Device QA:</strong> Collaborated with backend engineers to connect hospital service endpoints and ensured form validation and UI consistency across desktop and mobile/tablet stations.',
 
     // Card: GudangKu
     'p_gudang.index': 'PROJECT #01',
@@ -280,6 +300,47 @@
       role: 'IT Support Intern (Magang Hub Batch 2)',
       status: 'PT Usaha Bakti Perkasa • 2026'
     },
+    evotek: {
+      title: 'Front End Developer — PT Evolusi Teknologi Indonesia',
+      category: '2024 Internship • Hospital Management Information System (SIMRS)',
+      tech: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'Bootstrap 5', 'SIMRS UI/UX', 'REST API Integration', 'Responsive Healthcare Web'],
+      image: '',
+      roleHeading: 'ROLE & INTERNSHIP TERM:',
+      featuresHeading: 'Core Responsibilities (Evotek Hospital System / SIMRS Scope):',
+      techHeading: 'Frontend Stack & Tools:',
+      summary: 'Served as a Front End Developer Intern in 2024 at PT Evolusi Teknologi Indonesia (Evotek), a Healthcare IT company building Hospital Management Information Systems (SIMRS) to streamline patient care workflows, electronic medical records (EMR), and hospital unit operations.',
+      features: [
+        'SIMRS Web Interface Engineering: Converted hospital system UI designs into clean, fast, and responsive frontend components using HTML5, CSS3, Bootstrap, and JavaScript.',
+        'Patient Service & EMR Modules: Built user interfaces for patient registration, outpatient/ER queue views, Electronic Medical Records (EMR), pharmacy workflows, and hospital billing summary tables.',
+        'Frontend–Backend SIMRS Integration: Partnered with backend developers to integrate clinical and administrative API endpoints alongside client-side patient input validation.',
+        'Reliability & Cross-Device QA: Ensured high readability, minimal data-entry friction, and consistent layouts across registration desktops, nurse tablets, and mobile devices.'
+      ],
+      role: 'Front End Developer Intern',
+      status: 'PT Evolusi Teknologi Indonesia (Evotek) • 2024'
+    },
+    telkom: {
+      title: 'ONT Replacement Technician — Telkom HSA Sidoarjo',
+      category: '2026 Freelance • Fiber Optic (FTTH) & IndiHome',
+      tech: ['ONT Replacement', 'Fiber Optic (FTTH)', 'ZTE Dual-Band ONT', 'WiFi 2.4G / 5G Diagnostics', 'Field Network Support', 'Telkom HSA Sidoarjo'],
+      image: '',
+      gallery: [
+        'assets/img/telkom-ont-device.webp',
+        'assets/img/telkom-ont-handover.webp'
+      ],
+      imageLabel: 'Field Documentation: ONT Installation & Customer Handover',
+      roleHeading: 'ROLE & ENGAGEMENT STATUS:',
+      featuresHeading: 'Core Field Responsibilities (Telkom HSA Sidoarjo):',
+      techHeading: 'Equipment & Field Skills:',
+      summary: 'Worked as a freelance ONT (Optical Network Terminal) Replacement Technician in 2026 covering the Telkom HSA Sidoarjo service area. Handled on-site replacement of faulty or legacy IndiHome customer fiber modems through verification, customer testing, and operational handover.',
+      features: [
+        'ONT Swap & Tidy Cabling: Replaced defective ONT hardware with new units (such as ZTE Dual-Band IndiHome modems), ensuring clean fiber patchcord routing and safe wall mounting.',
+        'Optical Signal & LED Status Checks: Confirmed steady Power, PON (no LOS blinking), Internet, LAN, and Dual-Band WiFi (2.4GHz & 5GHz) status post-provisioning.',
+        'Customer Device Connectivity Testing: Verified wireless and wired browsing stability directly with subscribers before closing the service ticket.',
+        'Geo-Tagged Documentation & Handover: Completed formal device handover and field photo evidence with GPS timestamps in accordance with Telkom field standards.'
+      ],
+      role: 'Freelance ONT Replacement Technician',
+      status: 'Telkom HSA Sidoarjo • 2026'
+    },
     gudang: {
       title: 'Warehouse Management System (GudangKu)',
       category: 'Enterprise Solution & Logistics',
@@ -394,24 +455,32 @@
       modalTechHeading: 'Teknologi Terkait:',
       portfolioPages: [
         {
-          range: 'Menampilkan 1 – 2 dari 6 Pengalaman & Proyek',
-          badge: 'Halaman 1 dari 3 (Item 1 – 2)',
-          title: 'Ingin melihat sistem keuangan siswa dan payroll HRD?',
+          range: 'Menampilkan 1 – 2 dari 8 Pengalaman & Proyek',
+          badge: 'Halaman 1 dari 4 (Item 1 – 2)',
+          title: 'Ingin melihat Magang PT Evolusi Teknologi Indonesia dan Sistem GudangKu?',
           btnText: 'Lihat Selanjutnya (3 – 4)',
           nextIcon: true,
           targetNext: 1
         },
         {
-          range: 'Menampilkan 3 – 4 dari 6 Pengalaman & Proyek',
-          badge: 'Halaman 2 dari 3 (Item 3 – 4)',
-          title: 'Ingin melihat web profil perusahaan dan portal akademik sekolah?',
+          range: 'Menampilkan 3 – 4 dari 8 Pengalaman & Proyek',
+          badge: 'Halaman 2 dari 4 (Item 3 – 4)',
+          title: 'Ingin melihat Sistem Keuangan Siswa dan Sistem Payroll HRD?',
           btnText: 'Lihat Selanjutnya (5 – 6)',
           nextIcon: true,
           targetNext: 2
         },
         {
-          range: 'Menampilkan 5 – 6 dari 6 Pengalaman & Proyek',
-          badge: 'Halaman 3 dari 3 (Item 5 – 6)',
+          range: 'Menampilkan 5 – 6 dari 8 Pengalaman & Proyek',
+          badge: 'Halaman 3 dari 4 (Item 5 – 6)',
+          title: 'Ingin melihat Web Company Profile dan Portal Akademik Sekolah?',
+          btnText: 'Lihat Selanjutnya (7 – 8)',
+          nextIcon: true,
+          targetNext: 3
+        },
+        {
+          range: 'Menampilkan 7 – 8 dari 8 Pengalaman & Proyek',
+          badge: 'Halaman 4 dari 4 (Item 7 – 8)',
           title: 'Telah meninjau seluruh pengalaman & portofolio proyek',
           btnText: 'Kembali ke Awal (1 – 2)',
           nextIcon: false,
@@ -463,24 +532,32 @@
       modalTechHeading: 'Technologies Used:',
       portfolioPages: [
         {
-          range: 'Showing 1 – 2 of 6 Experience & Projects',
-          badge: 'Page 1 of 3 (Items 1 – 2)',
-          title: 'Want to explore the student finance and HRD payroll systems?',
+          range: 'Showing 1 – 2 of 8 Experience & Projects',
+          badge: 'Page 1 of 4 (Items 1 – 2)',
+          title: 'Want to explore PT Evolusi Teknologi Indonesia Intern & GudangKu?',
           btnText: 'View Next (3 – 4)',
           nextIcon: true,
           targetNext: 1
         },
         {
-          range: 'Showing 3 – 4 of 6 Experience & Projects',
-          badge: 'Page 2 of 3 (Items 3 – 4)',
-          title: 'Want to view the corporate website and school information portal?',
+          range: 'Showing 3 – 4 of 8 Experience & Projects',
+          badge: 'Page 2 of 4 (Items 3 – 4)',
+          title: 'Want to view the Student Finance and HRD Payroll systems?',
           btnText: 'View Next (5 – 6)',
           nextIcon: true,
           targetNext: 2
         },
         {
-          range: 'Showing 5 – 6 of 6 Experience & Projects',
-          badge: 'Page 3 of 3 (Items 5 – 6)',
+          range: 'Showing 5 – 6 of 8 Experience & Projects',
+          badge: 'Page 3 of 4 (Items 5 – 6)',
+          title: 'Want to explore ACWA Corporate and the School Academic Portal?',
+          btnText: 'View Next (7 – 8)',
+          nextIcon: true,
+          targetNext: 3
+        },
+        {
+          range: 'Showing 7 – 8 of 8 Experience & Projects',
+          badge: 'Page 4 of 4 (Items 7 – 8)',
           title: 'You have reviewed all featured experiences & projects',
           btnText: 'Back to Start (1 – 2)',
           nextIcon: false,

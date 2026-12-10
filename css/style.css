@@ -1459,6 +1459,256 @@ button, input, textarea {
   object-position: center;
 }
 
+/* Dual Field Photo Preview inside Browser Frame (e.g. Telkom ONT Replacement) */
+.dual-doc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #0f172a;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dual-doc-item {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.dual-doc-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+}
+
+.browser-window-viewport:hover .dual-doc-grid {
+  transform: scale(1.02);
+}
+
+.modal-dual-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: #0f172a;
+}
+
+.modal-dual-gallery a {
+  display: block;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  cursor: zoom-in;
+}
+
+.modal-dual-gallery img {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+}
+
+@media (max-width: 540px) {
+  .modal-dual-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-dual-gallery img {
+    height: 240px;
+  }
+}
+
+/* Custom Frontend Workspace Showcase inside Browser Frame (Evotek) */
+.evotek-ui-canvas {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, #0b1120 0%, #0f172a 55%, #172554 100%);
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 0.85rem;
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card:hover .evotek-ui-canvas {
+  transform: scale(1.02);
+}
+
+.evotek-sidebar {
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 8px;
+  padding: 0.65rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.evotek-brand-pill {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  border-radius: 5px;
+  padding: 0.25rem 0.3rem;
+  text-align: center;
+  margin-bottom: 0.2rem;
+}
+
+.evotek-nav-bar {
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.22);
+}
+
+.evotek-nav-bar.active {
+  background: #3b82f6;
+}
+
+.evotek-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.evotek-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+}
+
+.evotek-title-mini {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.evotek-chip-mini {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.evotek-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+}
+
+.evotek-kpi-box {
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 8px;
+  padding: 0.55rem 0.6rem;
+}
+
+.evotek-kpi-label {
+  font-size: 0.58rem;
+  color: #94a3b8;
+  font-weight: 600;
+  margin-bottom: 0.18rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.evotek-kpi-val {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.evotek-panel {
+  flex: 1;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.evotek-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: #93c5fd;
+}
+
+.evotek-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.evotek-row-item {
+  display: grid;
+  grid-template-columns: 1.2fr 0.7fr 0.5fr;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.3rem 0.45rem;
+  background: rgba(30, 41, 59, 0.6);
+  border-radius: 5px;
+  font-size: 0.6rem;
+  color: #cbd5e1;
+}
+
+.evotek-pill-ok {
+  justify-self: end;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+@media (max-width: 480px) {
+  .evotek-ui-canvas {
+    grid-template-columns: 1fr;
+    aspect-ratio: auto;
+    min-height: 215px;
+    padding: 0.75rem;
+  }
+
+  .evotek-sidebar {
+    display: none;
+  }
+}
+
 .project-card:hover .browser-preview-img {
   transform: scale(1.03);
 }

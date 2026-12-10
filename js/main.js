@@ -109,6 +109,47 @@ document.addEventListener('DOMContentLoaded', () => {
       ],
       role: 'IT Support Intern (Magang Hub Batch 2)',
       status: 'PT Usaha Bakti Perkasa • Tahun 2026'
+    },
+    evotek: {
+      title: 'Front End Developer — PT Evolusi Teknologi Indonesia',
+      category: 'Magang Tahun 2024 • Sistem Informasi Rumah Sakit (SIMRS)',
+      tech: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'Bootstrap 5', 'SIMRS UI/UX', 'REST API Integration', 'Responsive Healthcare Web'],
+      image: '',
+      roleHeading: 'PERAN & MASA MAGANG:',
+      featuresHeading: 'Tanggung Jawab Utama (Ranah Sistem Rumah Sakit Evotek):',
+      techHeading: 'Teknologi & Stack Frontend:',
+      summary: 'Menjalani program magang pada tahun 2024 sebagai Front End Developer di PT Evolusi Teknologi Indonesia (Evotek), perusahaan pengembang sistem informasi kesehatan yang berfokus pada Sistem Informasi Manajemen Rumah Sakit (SIMRS) untuk mendukung efisiensi pelayanan pasien, rekam medis elektronik, serta operasional unit rumah sakit.',
+      features: [
+        'Pengembangan Antarmuka Web SIMRS: Mengimplementasikan desain antarmuka modul rumah sakit ke dalam kode frontend yang bersih, cepat, dan responsif menggunakan HTML5, CSS3, Bootstrap, serta JavaScript.',
+        'Modul Pelayanan Pasien & Rekam Medis: Membangun halaman registrasi pasien, sistem antrean rawat jalan/IGD, tampilan rekam medis elektronik (RME/EMR), farmasi, serta tabel rekapitulasi tagihan (billing) rumah sakit.',
+        'Integrasi Data Frontend & Backend SIMRS: Bekerja sama dengan tim backend developer menghubungkan endpoint API layanan klinis/administratif dan menerapkan validasi input data pasien di sisi klien.',
+        'Keandalan & Uji Lintas Perangkat: Memastikan antarmuka SIMRS mudah dibaca, minim kesalahan input, dan berjalan konsisten di perangkat komputer loket, tablet perawat, maupun layar mobile.'
+      ],
+      role: 'Front End Developer Intern',
+      status: 'PT Evolusi Teknologi Indonesia (Evotek) • Tahun 2024'
+    },
+    telkom: {
+      title: 'Teknisi Replacement ONT — Telkom HSA Sidoarjo',
+      category: 'Freelance Tahun 2026 • Fiber Optik (FTTH) & IndiHome',
+      tech: ['Replacement ONT', 'Fiber Optic (FTTH)', 'ZTE Dual Band ONT', 'WiFi 2.4G / 5G Diagnostics', 'Field Network Support', 'Telkom HSA Sidoarjo'],
+      image: '',
+      gallery: [
+        'assets/img/telkom-ont-device.webp',
+        'assets/img/telkom-ont-handover.webp'
+      ],
+      imageLabel: 'Dokumentasi Lapangan Penggantian & Serah Terima ONT',
+      roleHeading: 'PERAN & STATUS PEKERJAAN:',
+      featuresHeading: 'Lingkup Tugas Lapangan (Telkom HSA Sidoarjo):',
+      techHeading: 'Perangkat & Keahlian Lapangan:',
+      summary: 'Menjalani pekerjaan freelance pada tahun 2026 sebagai Teknisi Replacement ONT (Optical Network Terminal) di wilayah operasional Telkom HSA Sidoarjo. Bertanggung jawab mengganti perangkat modem/ONT fiber optik pelanggan IndiHome yang mengalami gangguan atau perlu peremajaan unit hingga layanan kembali normal.',
+      features: [
+        'Penggantian & Pemasangan Perangkat ONT: Melepas unit ONT lama yang bermasalah, memasang perangkat baru (seperti ZTE Dual Band IndiHome), dan merapikan jalur kabel patchcord fiber optik maupun adaptor daya.',
+        'Pengecekan Indikator & Kualitas Sinyal Optik: Memvalidasi indikator Power, PON (tidak blinking/LOS), Internet, LAN, serta WiFi 2.4GHz dan 5GHz agar beroperasi optimal.',
+        'Uji Koneksi Perangkat Pelanggan: Memastikan koneksi internet stabil pada perangkat pelanggan setelah proses aktivasi/penggantian ONT selesai.',
+        'Serah Terima & Pelaporan Dokumentasi Lapangan: Melakukan serah terima perangkat bersama pelanggan serta dokumentasi foto lokasi berkoordinat sesuai SOP lapangan Telkom.'
+      ],
+      role: 'Freelance Teknisi Replacement ONT',
+      status: 'Telkom HSA Sidoarjo • Tahun 2026'
     }
   };
 
@@ -457,7 +498,24 @@ document.addEventListener('DOMContentLoaded', () => {
         <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6;">${escapeHtml(project.summary)}</p>
       </div>
 
-      ${project.image ? `
+      ${(Array.isArray(project.gallery) && project.gallery.length > 0) ? `
+        <div style="margin-bottom: 1.5rem; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-color); background: var(--bg-secondary); box-shadow: var(--shadow-sm);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; padding: 0.6rem 1rem; background: var(--bg-secondary); border-bottom: 1px solid var(--border-color); font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">
+            <div style="display: flex; align-items: center; gap: 0.4rem;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 14px; height: 14px; color: var(--accent-cyan);"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              <span>${escapeHtml(project.imageLabel || getMsg('modalImgLabel', 'Dokumentasi Lapangan'))}</span>
+            </div>
+            <span style="font-size: 0.76rem; color: var(--accent-cyan);">${escapeHtml(getMsg('modalZoomTitle', 'Klik foto untuk memperbesar'))}</span>
+          </div>
+          <div class="modal-dual-gallery">
+            ${project.gallery.map((imgSrc, idx) => `
+              <a href="${escapeHtml(imgSrc)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(getMsg('modalZoomTitle', 'Klik untuk memperbesar'))}">
+                <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(project.title)} (${idx + 1})">
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      ` : project.image ? `
         <div style="margin-bottom: 1.5rem; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-color); background: var(--bg-secondary); box-shadow: var(--shadow-sm);">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; padding: 0.6rem 1rem; background: var(--bg-secondary); border-bottom: 1px solid var(--border-color); font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">
             <div style="display: flex; align-items: center; gap: 0.4rem;">
@@ -840,9 +898,10 @@ document.addEventListener('DOMContentLoaded', () => {
     msgKey: 'portfolioPages',
     enableFilter: true,
     fallbackPages: [
-      { range: 'Menampilkan 1 – 2 dari 6 Pengalaman & Proyek', badge: 'Halaman 1 dari 3 (Item 1 – 2)', title: 'Ingin melihat sistem keuangan siswa dan payroll HRD?', btnText: 'Lihat Selanjutnya (3 – 4)', nextIcon: true, targetNext: 1 },
-      { range: 'Menampilkan 3 – 4 dari 6 Pengalaman & Proyek', badge: 'Halaman 2 dari 3 (Item 3 – 4)', title: 'Ingin melihat web profil perusahaan dan portal akademik sekolah?', btnText: 'Lihat Selanjutnya (5 – 6)', nextIcon: true, targetNext: 2 },
-      { range: 'Menampilkan 5 – 6 dari 6 Pengalaman & Proyek', badge: 'Halaman 3 dari 3 (Item 5 – 6)', title: 'Telah meninjau seluruh pengalaman & portofolio proyek', btnText: 'Kembali ke Awal (1 – 2)', nextIcon: false, targetNext: 0 }
+      { range: 'Menampilkan 1 – 2 dari 8 Pengalaman & Proyek', badge: 'Halaman 1 dari 4 (Item 1 – 2)', title: 'Ingin melihat Magang PT Evolusi Teknologi Indonesia dan Sistem GudangKu?', btnText: 'Lihat Selanjutnya (3 – 4)', nextIcon: true, targetNext: 1 },
+      { range: 'Menampilkan 3 – 4 dari 8 Pengalaman & Proyek', badge: 'Halaman 2 dari 4 (Item 3 – 4)', title: 'Ingin melihat Sistem Keuangan Siswa dan Sistem Payroll HRD?', btnText: 'Lihat Selanjutnya (5 – 6)', nextIcon: true, targetNext: 2 },
+      { range: 'Menampilkan 5 – 6 dari 8 Pengalaman & Proyek', badge: 'Halaman 3 dari 4 (Item 5 – 6)', title: 'Ingin melihat Web Company Profile dan Portal Akademik Sekolah?', btnText: 'Lihat Selanjutnya (7 – 8)', nextIcon: true, targetNext: 3 },
+      { range: 'Menampilkan 7 – 8 dari 8 Pengalaman & Proyek', badge: 'Halaman 4 dari 4 (Item 7 – 8)', title: 'Telah meninjau seluruh pengalaman & portofolio proyek', btnText: 'Kembali ke Awal (1 – 2)', nextIcon: false, targetNext: 0 }
     ]
   });
 
