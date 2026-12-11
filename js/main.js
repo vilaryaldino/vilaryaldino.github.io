@@ -183,17 +183,24 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* --------------------------------------------------------------------------
-     2. Sticky Navbar & Scroll Progress
+     2. Sticky Navbar & Reading Scroll Progress Bar
      -------------------------------------------------------------------------- */
   const navbar = document.getElementById('navbar');
+  const scrollProgressBar = document.getElementById('scroll-progress-bar');
   const handleScroll = () => {
     if (window.scrollY > 40) {
       navbar.classList.add('scrolled');
     } else {
       navbar.classList.remove('scrolled');
     }
+    if (scrollProgressBar) {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(Math.max(window.scrollY / scrollable, 0), 1) : 0;
+      scrollProgressBar.style.transform = `scaleX(${progress})`;
+    }
   };
   window.addEventListener('scroll', handleScroll, { passive: true });
+  window.addEventListener('resize', handleScroll, { passive: true });
   handleScroll(); // Initial check
 
   /* --------------------------------------------------------------------------
@@ -264,19 +271,61 @@ document.addEventListener('DOMContentLoaded', () => {
   sections.forEach(sec => navObserver.observe(sec));
 
   /* --------------------------------------------------------------------------
-     5. Scroll Reveal Animation
+     5. Hero Staggered Entrance, Scroll Reveal & Metric Count-Up
      -------------------------------------------------------------------------- */
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const heroContent = document.querySelector('.hero-content');
+  const heroShowcase = document.querySelector('.hero-showcase-wrapper');
+
+  if (prefersReducedMotion) {
+    if (heroContent) heroContent.classList.add('active');
+    if (heroShowcase) heroShowcase.classList.add('active');
+  } else {
+    requestAnimationFrame(() => {
+      if (heroContent) heroContent.classList.add('active');
+      if (heroShowcase) heroShowcase.classList.add('active');
+    });
+  }
+
+  const animateMetricCounters = (container) => {
+    if (!container || prefersReducedMotion) return;
+    container.querySelectorAll('.metric-number[data-count]').forEach((el) => {
+      const targetVal = parseFloat(el.getAttribute('data-count'));
+      if (isNaN(targetVal)) return;
+      const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      const suffix = el.getAttribute('data-suffix') || '';
+      const duration = 1100;
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const elapsed = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - elapsed, 3); // Cubic ease-out
+        const current = targetVal * eased;
+        el.textContent = `${decimals > 0 ? current.toFixed(decimals) : Math.round(current)}${suffix}`;
+        if (elapsed < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = `${decimals > 0 ? targetVal.toFixed(decimals) : targetVal}${suffix}`;
+        }
+      };
+      requestAnimationFrame(step);
+    });
+  };
+
   const revealElements = document.querySelectorAll('.reveal');
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('active');
+        if (entry.target.classList.contains('about-metrics-grid')) {
+          animateMetricCounters(entry.target);
+        }
         observer.unobserve(entry.target); // Reveal only once for performance
       }
     });
   }, {
-    rootMargin: '0px 0px -60px 0px',
-    threshold: 0.15
+    rootMargin: '0px 0px -50px 0px',
+    threshold: 0.12
   });
 
   revealElements.forEach(el => revealObserver.observe(el));
@@ -596,16 +645,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* --------------------------------------------------------------------------
-     11. Interactive 3D Tilt Effect for Bento Cards
+     11. Interactive 3D Tilt & Cursor Spotlight Glow
      -------------------------------------------------------------------------- */
+  const supportsFinePointer = window.matchMedia('(pointer: fine)').matches;
   const tiltElements = document.querySelectorAll('[data-tilt]');
-  if (window.matchMedia('(pointer: fine)').matches) {
+
+  if (supportsFinePointer && !prefersReducedMotion) {
     tiltElements.forEach(el => {
       let isHovered = false;
 
       el.addEventListener('mouseenter', () => {
         isHovered = true;
-        el.style.transition = 'transform 0.1s ease-out, border-color 0.2s ease, box-shadow 0.2s ease';
+        el.style.transition = 'transform 0.12s ease-out, border-color 0.25s ease, box-shadow 0.25s ease';
       });
 
       el.addEventListener('mousemove', (e) => {
@@ -616,17 +667,27 @@ document.addEventListener('DOMContentLoaded', () => {
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
 
-        const rotateX = ((y - centerY) / centerY) * -5.5;
-        const rotateY = ((x - centerX) / centerX) * 5.5;
+        const rotateX = ((y - centerY) / centerY) * -4.5;
+        const rotateY = ((x - centerX) / centerX) * 4.5;
 
-        el.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`;
+        el.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
       });
 
       el.addEventListener('mouseleave', () => {
         isHovered = false;
-        el.style.transition = 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease';
-        el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        el.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease';
+        el.style.transform = '';
       });
+    });
+
+    // Dynamic Cursor Radial Spotlight Glow on Cards
+    const spotlightCards = document.querySelectorAll('.project-card, .timeline-card, .skill-category-card, .metric-card');
+    spotlightCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
+        card.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
+      }, { passive: true });
     });
   }
 
